@@ -25,7 +25,6 @@ define view ZC_OVERDUE_PO_TRACKER
   schedule.menge  as ScheduledQuantity,
   schedule.wemng  as DeliveredQuantity,
 
-  -- Days overdue calculation
   $session.system_date as TodayDate,
 
   case
@@ -36,7 +35,6 @@ define view ZC_OVERDUE_PO_TRACKER
     else 'ON-TRACK'
   end as DeliveryStatus,
 
-  -- Overdue days
   $session.system_date - schedule.eindt as OverdueDays
 
 }
